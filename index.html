@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Y3K — Future Wear Algeria</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07070b;--card:#11111a;--line:#272735;--text:#f5f5f7;
+  --muted:#9999a8;--pink:#ff2bd6;--cyan:#20e7ff;--purple:#8b5cf6;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,Helvetica,sans-serif;background:
+  radial-gradient(circle at 15% 10%,rgba(255,43,214,.14),transparent 28%),
+  radial-gradient(circle at 85% 20%,rgba(32,231,255,.12),transparent 30%),var(--bg);
+  color:var(--text);line-height:1.5;overflow-x:hidden
+}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+.container{width:min(1180px,92%);margin:auto}
+header{
+  position:sticky;top:0;z-index:20;background:rgba(7,7,11,.82);
+  backdrop-filter:blur(16px);border-bottom:1px solid var(--line)
+}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:26px;font-weight:900;letter-spacing:4px}
+.logo span{color:var(--cyan);text-shadow:0 0 14px var(--cyan)}
+nav{display:flex;gap:25px;color:#ccc;font-size:14px}
+nav a:hover{color:var(--pink)}
+.cart-btn,.primary,.secondary{
+  border:0;border-radius:12px;padding:12px 18px;cursor:pointer;font-weight:800
+}
+.cart-btn{background:#171722;color:white;border:1px solid var(--line)}
+.hero{min-height:680px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px}
+.badge{display:inline-block;border:1px solid #3d3d50;border-radius:999px;padding:7px 12px;color:var(--cyan);font-size:12px;letter-spacing:2px}
+h1{font-size:clamp(52px,8vw,100px);line-height:.9;margin:22px 0;font-weight:1000;letter-spacing:-5px}
+h1 .pink{color:var(--pink);text-shadow:0 0 30px rgba(255,43,214,.45)}
+.hero p{color:var(--muted);max-width:570px;font-size:18px}
+.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.primary{background:linear-gradient(90deg,var(--pink),var(--purple));color:white;box-shadow:0 0 30px rgba(255,43,214,.2)}
+.secondary{background:#11111a;color:white;border:1px solid var(--line)}
+.visual{height:510px;border:1px solid var(--line);border-radius:30px;background:
+  linear-gradient(145deg,#171725,#090910);position:relative;overflow:hidden;display:grid;place-items:center}
+.visual:before,.visual:after{content:"";position:absolute;border-radius:50%;filter:blur(5px)}
+.visual:before{width:280px;height:280px;background:rgba(255,43,214,.2);top:-60px;right:-40px}
+.visual:after{width:240px;height:240px;background:rgba(32,231,255,.16);bottom:-70px;left:-40px}
+.jacket{position:relative;width:260px;height:340px;border:3px solid #aaa;border-radius:35px 35px 55px 55px;transform:skew(-3deg);background:linear-gradient(135deg,#252536,#09090e);box-shadow:0 0 35px rgba(32,231,255,.25)}
+.jacket:before{content:"Y3K";position:absolute;top:55px;left:50%;transform:translateX(-50%);font-size:48px;font-weight:900;color:var(--cyan);text-shadow:0 0 15px var(--cyan)}
+.jacket:after{content:"";position:absolute;left:50%;top:0;width:3px;height:100%;background:#666}
+.section{padding:90px 0}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title h2{font-size:44px;margin-bottom:8px}
+.section-title p{color:var(--muted)}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:rgba(17,17,26,.88);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s}
+.card:hover{transform:translateY(-7px);border-color:#44445b;box-shadow:0 15px 40px rgba(0,0,0,.3)}
+.product-img{height:280px;display:grid;place-items:center;background:linear-gradient(145deg,#191926,#0c0c13);font-size:72px}
+.card-body{padding:20px}
+.tag{font-size:11px;color:var(--cyan);letter-spacing:1px}
+.card h3{margin:8px 0;font-size:21px}
+.price{font-size:20px;font-weight:900;margin:15px 0}
+.add{width:100%;padding:12px;border:1px solid #353545;background:#181821;color:white;border-radius:10px;cursor:pointer}
+.add:hover{background:var(--pink);border-color:var(--pink)}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.info{padding:25px;background:#101019;border:1px solid var(--line);border-radius:18px}
+.info b{display:block;font-size:20px;margin-bottom:8px}.info p{color:var(--muted)}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+.form{background:#101019;border:1px solid var(--line);border-radius:22px;padding:28px}
+.form h3{font-size:25px;margin-bottom:20px}
+.field{margin-bottom:15px}.field label{display:block;color:#bbb;margin-bottom:6px;font-size:13px}
+.field input,.field select,.field textarea{
+ width:100%;padding:13px;border-radius:10px;border:1px solid #30303e;background:#09090e;color:white;outline:none
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan)}
+.total{display:flex;justify-content:space-between;padding:15px 0;margin:5px 0 15px;border-top:1px solid var(--line);font-weight:900}
+.wilaya-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.wilaya{padding:10px;background:#0d0d14;border:1px solid var(--line);border-radius:9px;color:#bbb;font-size:13px}
+footer{border-top:1px solid var(--line);padding:35px 0;color:var(--muted);text-align:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;place-items:center;z-index:50;padding:20px}
+.modal.show{display:grid}
+.modal-box{width:min(500px,100%);background:#11111a;border:1px solid #363647;border-radius:20px;padding:28px}
+.modal-box h3{font-size:25px}.close{float:right;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+.empty{color:var(--muted);padding:20px 0}
+@media(max-width:850px){
+ nav{display:none}.hero,.order{grid-template-columns:1fr}.hero{padding:70px 0}.visual{height:400px}
+ .products,.info-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+ .products,.info-grid{grid-template-columns:1fr}h1{font-size:60px}.wilaya-list{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="container nav">
+  <a class="logo" href="#home">Y3K<span>_</span></a>
+  <nav><a href="#home">Home</a><a href="#shop">Shop</a><a href="#about">About</a><a href="#order">Order</a></nav>
+  <button class="cart-btn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+ </div>
+</header>
+
+<main>
+<section class="container hero" id="home">
+ <div>
+  <span class="badge">ALGERIA • FUTURE FASHION</span>
+  <h1>WEAR THE<br><span class="pink">NEXT ERA.</span></h1>
+  <p>Y3K streetwear inspired by cyberpunk, futuristic tech and the world beyond 3000. Designed for the new generation in Algeria.</p>
+  <div class="actions"><a class="primary" href="#shop">Shop collection</a><a class="secondary" href="#order">Order now</a></div>
+ </div>
+ <div class="visual"><div class="jacket"></div></div>
+</section>
+
+<section class="section" id="shop">
+ <div class="container">
+  <div class="section-title"><h2>NEW DROP</h2><p>Futuristic pieces. Limited quantities.</p></div>
+  <div class="products" id="products"></div>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <div class="container">
+  <div class="section-title"><h2>Y3K / ALGERIA</h2><p>Built for movement, identity and the future.</p></div>
+  <div class="info-grid">
+   <div class="info"><b>⚡ Y3K Design</b><p>Dark futuristic silhouettes, metallic details and cyber-inspired graphics.</p></div>
+   <div class="info"><b>🇩🇿 Made for Algeria</b><p>Order from any wilaya in Algeria with local delivery information.</p></div>
+   <div class="info"><b>📦 Easy Orders</b><p>Add your products, choose your wilaya and send your order request.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="order">
+ <div class="container">
+  <div class="section-title"><h2>PLACE YOUR ORDER</h2><p>Fill in your information and choose your wilaya.</p></div>
+  <div class="order">
+   <div class="form">
+    <h3>Customer information</h3>
+    <div class="field"><label>Full name</label><input id="name" placeholder="Your full name"></div>
+    <div class="field"><label>Phone number</label><input id="phone" placeholder="05 / 06 / 07 xx xx xx xx"></div>
+    <div class="field"><label>Wilaya</label><select id="wilaya"></select></div>
+    <div class="field"><label>Address</label><textarea id="address" rows="3" placeholder="Street, city, building..."></textarea></div>
+    <div class="field"><label>Notes (optional)</label><textarea id="notes" rows="2" placeholder="Size, color, delivery note..."></textarea></div>
+    <button class="primary" style="width:100%" onclick="submitOrder()">Confirm order</button>
+   </div>
+   <div class="form">
+    <h3>Your order</h3>
+    <div id="orderItems" class="empty">Your cart is empty. Add a product first.</div>
+    <div class="total"><span>Total</span><span id="total">0 DA</span></div>
+    <p style="color:#999;font-size:13px">Delivery price can be added by the store depending on your wilaya. This demo does not process online payments.</p>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="container">© 2026 Y3K Algeria — Future Wear. All rights reserved.</div></footer>
+
+<div class="modal" id="cartModal" onclick="if(event.target===this)closeCart()">
+ <div class="modal-box">
+  <button class="close" onclick="closeCart()">×</button>
+  <h3>Your cart</h3>
+  <div id="cartItems"></div>
+  <div class="total"><span>Total</span><span id="modalTotal">0 DA</span></div>
+  <a href="#order" class="primary" style="display:block;text-align:center" onclick="closeCart()">Go to order</a>
+ </div>
+</div>
+
+<script>
+const products=[
+ {id:1,name:"Cyber Oversized Hoodie",price:5900,tag:"HOODIE",emoji:"🧥"},
+ {id:2,name:"Neon Future T-Shirt",price:3500,tag:"T-SHIRT",emoji:"👕"},
+ {id:3,name:"Tech Cargo Pants",price:7200,tag:"CARGO",emoji:"👖"},
+ {id:4,name:"Chrome Y3K Jacket",price:12900,tag:"JACKET",emoji:"🥼"},
+ {id:5,name:"Cyber Utility Bag",price:4200,tag:"ACCESSORY",emoji:"🎒"},
+ {id:6,name:"Future Runner Sneakers",price:9900,tag:"SHOES",emoji:"👟"}
+];
+
+const wilayas=[
+"01 Adrar","02 Chlef","03 Laghouat","04 Oum El Bouaghi","05 Batna","06 Béjaïa","07 Biskra",
+"08 Béchar","09 Blida","10 Bouira","11 Tamanrasset","12 Tébessa","13 Tlemcen","14 Tiaret",
+"15 Tizi Ouzou","16 Algiers","17 Djelfa","18 Jijel","19 Sétif","20 Saïda","21 Skikda",
+"22 Sidi Bel Abbès","23 Annaba","24 Guelma","25 Constantine","26 Médéa","27 Mostaganem",
+"28 M'Sila","29 Mascara","30 Ouargla","31 Oran","32 El Bayadh","33 Illizi","34 Bordj Bou Arréridj",
+"35 Boumerdès","36 El Tarf","37 Tindouf","38 Tissemsilt","39 El Oued","40 Khenchela",
+"41 Souk Ahras","42 Tipaza","43 Mila","44 Aïn Defla","45 Naâma","46 Aïn Témouchent",
+"47 Ghardaïa","48 Relizane","49 Timimoun","50 Bordj Badji Mokhtar","51 Ouled Djellal",
+"52 Béni Abbès","53 In Salah","54 In Guezzam","55 Touggourt","56 Djanet","57 El M'Ghair",
+"58 El Meniaa"
+];
+
+let cart=JSON.parse(localStorage.getItem("y3kCart")||"[]");
+
+function money(n){return n.toLocaleString("fr-DZ")+" DA"}
+
+function renderProducts(){
+ document.getElementById("products").innerHTML=products.map(p=>`
+ <article class="card">
+  <div class="product-img">${p.emoji}</div>
+  <div class="card-body">
+   <span class="tag">${p.tag}</span><h3>${p.name}</h3>
+   <div class="price">${money(p.price)}</div>
+   <button class="add" onclick="addToCart(${p.id})">Add to cart</button>
+  </div>
+ </article>`).join("");
+}
+function addToCart(id){
+ const found=cart.find(x=>x.id===id);
+ if(found) found.qty++;
+ else cart.push({id,qty:1});
+ save(); renderCart();
+ alert("Added to cart ✓");
+}
+function removeFromCart(id){cart=cart.filter(x=>x.id!==id);save();renderCart()}
+function save(){localStorage.setItem("y3kCart",JSON.stringify(cart));}
+function renderCart(){
+ let count=cart.reduce((a,x)=>a+x.qty,0);
+ document.getElementById("cartCount").textContent=count;
+ const items=cart.map(x=>{
+  const p=products.find(y=>y.id===x.id);
+  return `<div style="display:flex;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid #272735">
+   <span>${p.emoji} ${p.name} × ${x.qty}</span><b>${money(p.price*x.qty)}</b>
+   <button onclick="removeFromCart(${p.id})" style="background:none;border:0;color:#ff5c8a;cursor:pointer">Remove</button></div>`
+ }).join("");
+ document.getElementById("cartItems").innerHTML=items||'<p class="empty">Your cart is empty.</p>';
+ document.getElementById("orderItems").innerHTML=items||'<p class="empty">Your cart is empty. Add a product first.</p>';
+ const total=cart.reduce((a,x)=>a+products.find(p=>p.id===x.id).price*x.qty,0);
+ document.getElementById("total").textContent=money(total);
+ document.getElementById("modalTotal").textContent=money(total);
+}
+function openCart(){document.getElementById("cartModal").classList.add("show");renderCart()}
+function closeCart(){document.getElementById("cartModal").classList.remove("show")}
+function submitOrder(){
+ if(!cart.length){alert("Please add a product first.");return}
+ const name=document.getElementById("name").value.trim();
+ const phone=document.getElementById("phone").value.trim();
+ const wilaya=document.getElementById("wilaya").value;
+ const address=document.getElementById("address").value.trim();
+ if(!name||!phone||!wilaya||!address){alert("Please complete your name, phone, wilaya and address.");return}
+ const total=cart.reduce((a,x)=>a+products.find(p=>p.id===x.id).price*x.qty,0);
+ const text=`Order received!%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AWilaya: ${encodeURIComponent(wilaya)}%0AAddress: ${encodeURIComponent(address)}%0ATotal: ${encodeURIComponent(money(total))}`;
+ alert("Thank you, "+name+"! Your order request has been prepared. Connect this button to WhatsApp/backend for real orders.");
+ console.log(decodeURIComponent(text.replaceAll("%0A","\n")));
+}
+document.getElementById("wilaya").innerHTML='<option value="">Select your wilaya</option>'+wilayas.map(w=>`<option>${w}</option>`).join("");
+renderProducts();renderCart();
+</script>
+</body>
+</html>
